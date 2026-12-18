@@ -1,0 +1,32 @@
+---
+version: 1
+suite: Suite
+
+analyzers:
+  errortype:
+    pkg: fillmore-labs.com/errortype/analyzer
+    settings:
+      recommended: true
+  scopeguard:
+    pkg: fillmore-labs.com/scopeguard/analyzer
+    settings:
+      scope: false
+  nilinterface:
+    var: github.com/lukasschwab/nilinterface/pkg/analyzer.Analyzer
+  ineffassign:
+    var: github.com/gordonklaus/ineffassign/pkg/ineffassign.Analyzer
+    flags:
+      check-escaping-errors: true
+  depguard:
+    constructor: github.com/OpenPeeDeeP/depguard/v2.NewAnalyzer
+    settings:
+      main:
+        deny:
+          math/rand$: use math/rand/v2
+  staticcheck:
+    pkg: fillmore-labs.com/vetconfig/adapters/staticcheck
+    settings:
+      checks:
+        - all
+        - -ST1000
+        - -ST1012
